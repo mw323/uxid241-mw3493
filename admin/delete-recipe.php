@@ -16,7 +16,7 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 require_once '../db.php';
-require_once '../functions.php';
+require_once '../includes/functions.php';
 
 $id = (int) ($_GET['id'] ?? 0);
 

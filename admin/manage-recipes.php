@@ -16,7 +16,7 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 require_once '../db.php';
-require_once '../functions.php';
+require_once '../includes/functions.php';
 
 function get_value(string $key): string {
     return trim($_GET[$key] ?? '');

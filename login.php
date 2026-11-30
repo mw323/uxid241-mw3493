@@ -11,7 +11,7 @@ session_set_cookie_params([
 session_start();
 
 require_once 'db.php';
-require_once 'functions.php';
+require_once 'includes/functions.php';
 
 function e(string $value): string {
   return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
