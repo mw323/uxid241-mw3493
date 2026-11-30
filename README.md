@@ -2,29 +2,22 @@
 
 ## Project Description
 
-This project is an online cookbook where users can browse, search, and filter different recipes. Each recipe includes information such as the recipe description, ingredients, images, and cooking steps. The website is built with PHP and a database to store and display the recipe information. At the beta stage, users can log in to access the admin area and manage the recipe collection. From the admin area, users can add new recipes, update existing recipe information, and delete recipes from the database.
+This project is an online cookbook designed for people who want to browse, find, and organize recipes in one place. Users can browse, search, and filter recipes by category. Each recipe includes a description, ingredients, images, and cooking steps. The website is built with PHP and MySQL to store and display recipe information dynamically. Users can also create an account and log in to access the admin area, where they can add new recipes, edit existing recipes, and delete recipes from the database.
 
 ## How to run it locally?
 
-1. Clone or download this repository and place the project folder inside your `htdocs` folder.
+1. Clone or download this repository, rename the project folder if needed, and place it inside your htdocs folder.
 2. Start Apache and MySQL using XAMPP or MAMP.
-3. Create a new database in phpMyAdmin and import `schema.sql`.
-4. Copy `config.example.php` to `config.php`.
-5. Update `config.php` with your local database credentials and database name.
-6. Open the project through `localhost` in your web browser.
+3. Follow the database setup instructions below.
+4. Open http://localhost/your-project-folder/ in your web browser, replacing your-project-folder with the name of your project folder.
 
-## Admin login
+## Database Setup
 
-To access the admin area, you can create your own account through the **Create an Account** page. Enter your email address, create a password, and enter the same password again to confirm it. After creating your account, you can log in with your email and password to access the admin area.
-
-You can also use the test account below:
-
-- Email: admin@example.com
-- Password: test123
-
-## Feature
-
-For the required beta feature, I built Search. I also added a category filter as an additional feature. The Search feature allows users to enter a keyword to find recipes by their title or subtitle. The filter feature allows users to select a recipe category, such as Meat, Seafood, or Vegetarian, to only display recipes from that category. Users can also select “All Recipes” to view the full recipe collection.
+1. Open phpMyAdmin through XAMPP or MAMP.
+2. Create a new database named cookbook.
+3. Select the database and import the schema.sql file to create the required tables.
+4. Copy config.example.php to config.php.
+5. Open config.php and update the database name, host, username, password, and port to match your local MySQL settings.
 
 ## AI use
 
