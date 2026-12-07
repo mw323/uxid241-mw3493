@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>addSalt | Case Study</title>
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <main>
+        <section class="hero">
+            <picture>
+                <source media="(max-width: 568px)" srcset="images/case-study/hero-568.png">
+                <source media="(max-width: 768px)" srcset="images/case-study/hero-768.png">
+                <source media="(max-width: 1024px)" srcset="images/case-study/hero-1024.png">
+                <img src="images/case-study/hero.png" alt="Cookbook homepage showing the finished website">
+            </picture>
+
+           <div class="hero-content">
+                <p class="hero-label">WEB DESIGN & DEVELOPMENT</p>
+                <h1>addSalt Cookbook Case Study</h1>
+                <p class="hero-description">A Recipe Discovery and Management Website</p>
+            </div>
+        </section>
+
+       
+        <div class="container">
+            <section class="overview">
+                <span class="section-number">01 / OVERVIEW</span>
+                <h2>Project Overview</h2>
+                <p>
+                    addSalt is an online cookbook website designed to help visitors find recipes easily while allowing administrators to manage recipe content without editing code.
+                </p>
+            
+                <p>
+                    To meet these needs, addSalt was built as a responsive, database-driven website.
+                    Visitors can search, filter, and view recipes with cooking instructions, while administrators can add, edit, and delete recipes through a separate admin system.
+                </p>
+            </section>
+
+            <section class="challenge">
+                <span class="section-number">02 / CONTEXT & CHALLENGE</span>
+                <h2>The Challenge</h2>
+
+                <h3>Background</h3>
+                <p>addSalt is an online cookbook website where visitors can browse, search, and explore recipes. 
+                It also includes an admin system for managing recipe content. This individual project was developed over 
+                three months and involved both front-end and back-end development.</p>
+
+                <h3>The Problem</h3>
+                <p>The challenge was to create a website for two types of users: visitors and administrators. 
+                Visitors need an easy way to find recipes and follow cooking instructions without logging in. 
+                Administrators need a way to add, edit, and delete recipes without manually changing the website's code.</p>
+
+                <h3>Project Goals</h3>
+                <ul>
+                    <li>Allow visitors to search for recipes using a keyword and find matching results.</li>
+                    <li>Allow visitors to filter recipes by category to narrow down their options.</li>
+                    <li>Allow visitors to view complete recipe details, including ingredients and step-by-step cooking instructions.</li>
+                    <li>Allow administrators to add, edit, and delete recipes, including ingredients, cooking steps, and images, without modifying the code.</li>
+                    <li>Create a responsive website that works across desktop, tablet, and mobile devices.</li>
+                </ul>
+            </section>
+
+            <section class="process">
+                <span class="section-number">03 / PROCESS & INSIGHT</span>
+                <h2>Design & Development Process</h2>
+
+                <div class="content-block">
+                    <h3>01. Recipe Data Organization</h3>
+                     <p>
+                        I collected recipe information from PDF files and organized it in Excel, using AI to speed up the process.
+                        I separated the data into different sheets for recipes, ingredients, cooking steps, and images, making it easier to manage and prepare for the database.
+                    </p>
+                    <img src="images/case-study/excel.png" alt="Recipe information organized in Excel">
+                </div>
+
+                <div class="content-block">
+                    <h3>02. Visual Style Guide</h3>
+                    <p>
+                        I created a style guide using DM Serif Display for headings and Inter for body text to balance a classic and modern look.
+                        I chose shades of green, warm cream colors, and terracotta accents, and planned how these styles would be used across the website.
+                    </p>
+                    <img src="images/case-study/style-guide.png" alt="addSalt style guide showing colors and typography">
+                </div>
+
+                <div class="content-block">
+                    <h3>03. High-Fidelity UI Design</h3>
+                    <p>
+                        Due to time constraints, I skipped wireframing and moved directly into high-fidelity UI design.
+                        Using my style guide, I designed the homepage and recipe detail page for desktop, tablet, and mobile.
+                        These designs established the visual style for the remaining pages.
+                    </p>               
+                    <img src="images/case-study/homepage-ui.png" alt="High-fidelity addSalt homepage design">
+                    <img src="images/case-study/detail-ui.png" alt="High-fidelity addSalt recipe detail page design">
+                </div>
+
+                <div class="content-block">
+                    <h3>04. Front-End Development</h3>
+                    <p>
+                        I used HTML, CSS, and JavaScript to turn my Figma designs into a working website.
+                        HTML provided the structure, CSS handled the visual design and responsive layouts, and JavaScript added interactive features like the mobile navigation menu.
+                    </p>        
+                </div>
+               
+                <div class="content-block">
+                    <h3>05. Database Structure</h3>
+                    <p>
+                        I used MySQL and phpMyAdmin to create five tables: recipes, ingredients, steps, categories, and users.
+                        I separated the data into different tables and connected them using recipe IDs and category IDs.
+                        This allows recipes to have multiple ingredients and steps while supporting category filtering.
+                        The users table stores account information for login and registration.
+                    </p>
+                    <img src="images/case-study/database-schema.png" alt="addSalt database schema showing relationships between tables">
+                </div>
+
+                <div class="content-block">
+                    <h3>06. Back-End Development</h3>
+                    <p>
+                        I used PHP to connect the website to MySQL and load recipe information dynamically.
+                        I also built the login and registration system and admin features for adding, editing, and deleting recipes, including handling forms, image uploads, and database updates.
+                    </p>
+
+                    <h4>Using PHP Sessions for Authentication</h4>
+                    <p>
+                        I used PHP to verify login information with password_verify() and PHP sessions to keep users logged in across pages.
+                        After a successful login, session_regenerate_id(true) generates a new session ID, and the user's ID is stored in $_SESSION.
+                        This helps protect user accounts and restrict access to admin features.
+                    </p>
+                   
+                    <pre><code>if ($user !== null && password_verify($plain, $user['password_hash'])) {
+                        session_regenerate_id(true);
+                        $_SESSION['user_id'] = $user['id'];
+
+                        header('Location: admin/index.php');
+                        exit;
+                    }</code></pre>
+
+                    <p class="caption">PHP login authentication and session management code from login.php.</p>
+                </div>
+            </section>
+
+
+            <section class="solution">
+                <span class="section-number">04 / SOLUTION</span>
+                <h2>The Final Solution</h2>
+
+                <div class="content-block">
+                    <h3>Recipe Browsing & Search</h3>
+                    <p>
+                        Visitors can browse recipes through image-based cards, making dishes easy to recognize.
+                        I added keyword search for users looking for something specific and category filters for those exploring different types of food.
+                        Each recipe also has a detail page with separate ingredients and cooking steps, allowing users to check what they need and follow the instructions in order.
+                    </p>
+                    <p>Search:</p>
+                    <img src="images/case-study/search.png" alt="Cookbook search interface">
+                    <p>Filter:</p>
+                    <img src="images/case-study/filter.png" alt="Cookbook category filter interface">
+                    <p>Recipe Detail Page:</p>
+                    <img src="images/case-study/detail.png" alt="Cookbook recipe detail interface">
+                </div>
+
+                <div class="content-block">
+                    <h3>Recipe Management</h3>
+                    <p>
+                        I created a separate admin area where administrators can log in and manage recipes without editing the code.
+                        They can add, edit, or delete recipes through forms, including updating ingredients, steps, and images.
+                        Keeping these features separate allows visitors to focus on browsing while administrators manage the content.
+                    </p>
+                    <p>Add Recipe:</p>
+                    <img src="images/case-study/add-recipe.png" alt="Cookbook add recipe interface">
+                    <p>Edit Recipe:</p>
+                    <img src="images/case-study/edit-recipe.png" alt="Cookbook edit recipe interface">
+                    <p>Delete Recipe:</p>
+                    <img src="images/case-study/delete.png" alt="Cookbook delete recipe interface">
+                </div>
+
+                <div class="content-block">
+                    <h3>Responsive Design</h3>
+                    <p>
+                        I used CSS media queries to adjust the website for desktop, tablet, and mobile screens.
+                        Recipe cards and page layouts adapt to smaller screens, while the desktop navigation changes to a mobile menu to make navigation easier on phones.
+                    </p>
+                    <img src="images/case-study/responsive-design.png" alt="Cookbook responsive website layout">
+                </div>
+
+                <a href="https://digmstudents.westphal.drexel.edu/~mw3493/idm232/index.php" target="_blank" class="website-link">View Live Website ↗</a>
+            </section>
+
+            <section class="results">
+                <span class="section-number">05 / RESULTS</span>
+                <h2>Results & Reflection</h2>
+
+                <h3>Project Outcomes</h3>
+                <p>
+                    The final website meets the main project goals.
+                    Visitors can search recipes by keyword, filter them by category, and view ingredients and cooking instructions.
+                    Administrators can add, edit, and delete recipes through the admin system.
+                    The website also supports desktop, tablet, and mobile layouts.
+                </p>
+
+                <h3>Lessons Learned</h3>
+                <p>
+                    This project helped me better understand how front-end and back-end development work together.
+                    Looking back, I realized that I focused more on making the basic admin features work without thinking deeply enough about the smaller details and user experience.
+                    If I were to work on this project again, I would spend more time planning and improving the admin system to make it easier and more efficient to use.
+                </p>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
